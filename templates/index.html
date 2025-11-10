@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Object Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="hero-logo">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1>Smart Object Matcher</h1>
+                <p class="hero-subtitle">AI-powered task-specific object detection using natural language processing and computer vision</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Computer Vision</h3>
+                        <p>Advanced object detection using YOLO and BLIP models</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Natural Language</h3>
+                        <p>Understands your tasks using Google Gemini AI</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-bullseye"></i>
+                        <h3>Smart Matching</h3>
+                        <p>Intelligent matching to find the perfect object for your task</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <a href="/app" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Start Analyzing Images
+                    </a>
+                    <p class="cta-note">Upload an image and describe your task - let AI find the right object!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Example Section -->
+        <div class="example-section">
+            <div class="example-content">
+                <h2><i class="fas fa-lightbulb"></i> How It Works</h2>
+                <div class="example-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-upload"></i>
+                        <h4>Upload Image</h4>
+                        <p>Upload any image containing multiple objects</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-keyboard"></i>
+                        <h4>Describe Task</h4>
+                        <p>Tell us what you want to do (e.g., "Pick up a cup for drinking")</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-magic"></i>
+                        <h4>AI Analysis</h4>
+                        <p>Our AI analyzes objects and matches them to your task</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-check-circle"></i>
+                        <h4>Get Results</h4>
+                        <p>See the best object highlighted with a bounding box</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

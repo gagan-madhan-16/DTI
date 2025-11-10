@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Object Matcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.4/socket.io.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-brain"></i>
+                    <h1>Smart Object Matcher</h1>
+                </div>
+                <a href="/" class="nav-link">
+                    <i class="fas fa-home"></i>
+                    Back to Home
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="container">
+            <div class="form-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-search"></i> Find Objects for Your Task</h2>
+                    <p>Upload an image and describe what you want to do. Our AI will identify the best object for your task.</p>
+                </div>
+
+                <form id="model-form" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task">
+                                <i class="fas fa-tasks"></i>
+                                What do you want to do?
+                            </label>
+                            <input type="text" id="task" name="task" placeholder="e.g., Pick up a cup for drinking" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="image">
+                                <i class="fas fa-image"></i>
+                                Upload your image
+                            </label>
+                            <div class="file-upload-wrapper">
+                                <input type="file" id="image" name="image" accept="image/*" required>
+                                <div class="file-upload-display">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose an image or drag it here</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-magic"></i>
+                        Find Best Object
+                    </button>
+                </form>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loader" class="loader-container" style="display: none;">
+                <div class="loader">
+                    <div class="loader-spinner"></div>
+                    <p>AI is analyzing your image and task...</p>
+                </div>
+            </div>
+
+            <!-- Log Display Area -->
+            <div id="log-container" class="log-card" style="display: none;">
+                <div class="log-header" onclick="toggleLogs()">
+                    <div class="log-title">
+                        <i class="fas fa-terminal"></i>
+                        Processing Logs
+                    </div>
+                    <span id="log-toggle" class="log-toggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </span>
+                </div>
+                <div id="log-content" class="log-content">
+                    <div id="log-visible" class="log-visible"></div>
+                    <div id="log-hidden" class="log-hidden" style="display: none;"></div>
+                    <div id="show-more" class="show-more" onclick="toggleAllLogs()" style="display: none;">
+                        <i class="fas fa-plus-circle"></i>
+                        Show <span id="hidden-count">0</span> more lines...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div id="result-container" class="result-card" style="display: none;">
+                <div class="result-header">
+                    <h3><i class="fas fa-check-circle"></i> Result Found!</h3>
+                    <p>Here's the best object for your task:</p>
+                </div>
+                <div class="result-image-container">
+                    <img id="result-image" src="" alt="Result Image">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
