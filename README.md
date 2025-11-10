@@ -66,13 +66,13 @@ The project consists of two main flows:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/username/project-name.git
+   git clone https://github.com/gagan-madhan-16/DTI
    cd project-name
    ```
 
 2. Install dependencies:
    ```bash
-   pip install -r requirements.txt
+   pip install -r req.txt
    ```
 
 3. Download the required pre-trained models:
